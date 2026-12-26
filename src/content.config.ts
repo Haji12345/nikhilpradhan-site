@@ -41,6 +41,7 @@ const work = defineCollection({
 				.array(z.object({ value: z.string(), label: z.string() }))
 				.max(4)
 				.default([]),
+			cover: image().optional(), // shown beside the title on /case-studies
 			heroImage: image().optional(),
 			heroAlt: z.string().optional(),
 			heroCaption: z.string().optional(),
@@ -64,7 +65,6 @@ const tourism = defineCollection({
 			place: z.string(), // e.g. "Darjeeling, India"
 			role: z.string(), // one line: what you did
 			engagement: z.string().optional(), // e.g. 'Independent Consultant', 'Erasmus+ traineeship'
-			services: z.array(z.string()).default([]),
 			period: z.string().optional(),
 			link: z.object({ href: z.string(), label: z.string() }).optional(),
 			instagram: z.string().optional(), // full profile URL

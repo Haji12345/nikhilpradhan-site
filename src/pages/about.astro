@@ -1,72 +1,142 @@
 ---
-import Layout from '../layouts/BlogPost.astro';
+import { Image } from 'astro:assets';
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import portrait from '../assets/sikkim-hero.jpg';
+import { SITE_TITLE, FARMLEDGER_APP } from '../consts';
 ---
 
-<Layout
-	title="About"
-	description="Founder of ApiCare in Sikkim, now looking for digital transformation, operations and data work. Building FarmLedger."
-	pubDate={new Date('Apr 25 2026')}
->
-	<p>
-		I'm Nikhil Pradhan. I'm from Sikkim, in the Eastern Himalaya, and most of my
-		work so far has been setting up systems in places that had none.
-	</p>
-	<p>
-		In 2021 I founded <strong>ApiCare</strong>, a honey business in Sikkim, the
-		state of India where all farming is certified organic. We buy from 150+
-		smallholder beekeepers and farmers across three districts. I handled the whole
-		build: the strategy and daily operations, the farmers and government partners,
-		monitoring and reporting, finding funding, and releasing the product. In 2025
-		the Government of India (Dept. of Commerce &amp; Industries, Sikkim) selected
-		ApiCare as a private-sector training partner under RAMP, a World Bank-financed
-		MSME programme. Our supply chain has been through three KPMG audit cycles with
-		no findings. I still run the systems ApiCare works on, and I picked tools the
-		team in India can maintain without me.
-	</p>
-	<p>
-		Under RAMP I designed the entrepreneurship and food-processing curriculum and
-		taught it, partly myself and partly through a Master Trainer I trained. I also
-		run the training records on the state's Sikkim Entrepreneurs Connect platform,
-		from registrations and attendance to certificates and outcomes, and write the
-		compliance reports the department and its auditors review. So far we've
-		trained 125+ people. I'm now leading the second round, a EUR 29,000 work
-		order across five locations that runs from July 2026 to March 2027.
-	</p>
-	<p>
-		Between 2023 and 2025 I also worked as an independent consultant for small
-		hotels and homestays in Sikkim and Darjeeling. Most of them had no website or
-		online bookings when I started, so I built the websites, connected the booking
-		and channel-manager systems, and ran their social media.
-	</p>
-	<p>
-		In 2025 I started the Erasmus Mundus MBA in Impact Entrepreneurship (EMMIE).
-		It took me from Zagreb to Vilnius and, in September 2026, to Liège. I graduate
-		in December 2026.
-	</p>
-	<p>
-		Alongside the MBA I'm building <strong>FarmLedger</strong>, which is also my
-		thesis. It records each sale a farmer makes to customers, businesses and FPOs,
-		and AI turns that history into a credit profile a bank could lend against. The
-		same records give buyers the traceability that EU rules (EUDR) will require
-		from 2027. You can <a
-			href="https://farmledger-demo-0pszpz.azurewebsites.net"
-			target="_blank"
-			rel="noopener">try the live demo</a>.
-	</p>
-	<h2>What's next</h2>
-	<p>
-		I'm looking for digital transformation work: systems, reporting and data,
-		ideally where AI is part of the job. I can start an internship now and a
-		full-time role from March 2027. I'm based in Belgium and have work permits for
-		Belgium and the Netherlands. Later, once FarmLedger is done, I'd like to bring
-		this work to digital roles in the development sector.
-	</p>
-	<h2>Reach me</h2>
-	<p>
-		<a href="mailto:hello@nikhilpradhan.in">hello@nikhilpradhan.in</a> · <a
-			href="https://www.linkedin.com/in/nikhil-jabez-pradhan/"
-			target="_blank"
-			rel="noopener">LinkedIn</a
-		>
-	</p>
-</Layout>
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`About | ${SITE_TITLE}`}
+			description="I'm from Sikkim. I set up new systems for non-technical teams, train the people who use them and report the results. Full-time from March 2027."
+		/>
+	</head>
+	<body>
+		<Header />
+		<main class="wrap">
+			<header class="about__head">
+				<div>
+					<h1 class="display page-title">I'm Nikhil.</h1>
+					<p class="about__lead">
+						I'm from Sikkim, in the Eastern Himalaya. I get non-technical teams working on new
+						systems: I set up the tool, train the users, and report the results.
+					</p>
+				</div>
+				<Image
+					class="about__portrait"
+					src={portrait}
+					alt="Nikhil Pradhan, in a navy suit, standing against a brick wall"
+					widths={[420, 840]}
+					sizes="(max-width: 860px) 100vw, 420px"
+					loading="eager"
+				/>
+			</header>
+
+			<div class="prose about__prose">
+				<h2>I learned this by getting it wrong</h2>
+				<p>
+					In 2021 I started <strong>ApiCare</strong>, a social venture, with 200–300 hives on one
+					farm. The native bees left. I had copied a design made for a different bee, on flat land.
+				</p>
+				<p>
+					We rebuilt it as village clusters of 20–50 hives, run by the villagers. I spent the next
+					years teaching, buying honey and fixing the paperwork. ApiCare now buys from 150+
+					smallholder beekeepers across three districts and pays them in cash on collection, about
+					three times the bulk rate. <a href="/case-studies/building-apicare/">The case study tells the whole story.</a>
+				</p>
+
+				<h2>Training people for a government programme</h2>
+				<p>
+					In 2025 the Government of India (Dept. of Commerce &amp; Industries, Sikkim) selected
+					ApiCare as a training partner under RAMP, a World Bank-financed programme. I designed the
+					curriculum, taught it with a trainer I had trained, and ran the records. We have trained
+					125+ people so far. I coordinated the reviews between the department's Secretary, its
+					directors and KPMG, and every one ended with zero findings.
+				</p>
+
+				<h2>Getting off paper</h2>
+				<p>
+					I moved ApiCare's sales, purchase and stock records from Excel and paper into Zoho
+					Inventory and Zoho Books, and trained the India team, who run it today. I ran operations
+					until August 2026 and have been strategic advisor since September.
+				</p>
+				<p>
+					I did similar work for four small hospitality businesses in Sikkim and Darjeeling. They
+					<a href="/tourism">went online with websites and bookings</a>.
+				</p>
+
+				<h2>Now</h2>
+				<p>
+					In September 2025 I started an Erasmus Mundus MBA in Impact Entrepreneurship. It took me
+					to Zagreb, then Vilnius, then a summer traineeship at a hotel in Poreč, and since September
+					2026 Liège. I graduate in February 2027.
+				</p>
+				<p>
+					My thesis is <strong>FarmLedger</strong>, a ledger of deliveries and payments that works
+					offline. I directed an AI coding assistant (Claude Code) to build it and set the rules it
+					follows. It is live at ApiCare, and the first farmers are on it. This is <a
+						href={FARMLEDGER_APP}
+						target="_blank"
+						rel="noopener">the app</a
+					>, which opens on its login screen.
+				</p>
+
+				<h2>What I'm looking for</h2>
+				<p>
+					A full-time role where a team has to move onto a new system and needs someone to set it up,
+					train people and stay until it works, ideally where AI is part of the job. I can start in
+					March 2027, with work permits for Belgium and the Netherlands.
+				</p>
+				<p>
+					<a href="mailto:hello@nikhilpradhan.in">hello@nikhilpradhan.in</a> · <a
+						href="https://www.linkedin.com/in/nikhil-jabez-pradhan/"
+						target="_blank"
+						rel="noopener">LinkedIn</a
+					> · <a href="/cv.pdf">CV (PDF)</a> · <a href="/">Home</a>
+				</p>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.about__head {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
+		gap: clamp(32px, 5vw, 80px);
+		align-items: end;
+		padding-block: clamp(32px, 5vw, 64px);
+	}
+	.about__lead {
+		max-width: 26em;
+		margin-top: 28px;
+		font-size: clamp(20px, 2.2vw, 28px);
+		font-weight: 500;
+		letter-spacing: -0.02em;
+		line-height: 1.35;
+	}
+	.about__portrait {
+		width: 100%;
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+		object-position: center top;
+		border-radius: var(--radius-md);
+	}
+	.about__prose {
+		margin-left: 0;
+		padding-bottom: clamp(56px, 8vw, 112px);
+	}
+	@media (max-width: 860px) {
+		.about__head {
+			grid-template-columns: 1fr;
+		}
+		.about__portrait {
+			aspect-ratio: 1;
+		}
+	}
+</style>

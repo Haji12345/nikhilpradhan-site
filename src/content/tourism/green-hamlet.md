@@ -3,7 +3,6 @@ name: 'Green Hamlet'
 place: 'Gangtok, Sikkim, India'
 engagement: 'Independent Consultant'
 role: 'Website design and photography'
-services: ['Website design', 'Photography']
 link: { href: 'https://greenhamlet.in', label: 'greenhamlet.in' }
 order: 4
 # period: 'YYYY'

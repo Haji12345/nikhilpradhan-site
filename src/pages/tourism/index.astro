@@ -21,7 +21,7 @@ const projects = await Promise.all(
 <html lang="en">
 	<head>
 		<BaseHead
-			title={`Tourism & hospitality — ${SITE_TITLE}`}
+			title={`Tourism & hospitality | ${SITE_TITLE}`}
 			description="Websites, digital presence and content for hospitality businesses, as an independent consultant and an Erasmus+ trainee."
 		/>
 	</head>
@@ -30,9 +30,9 @@ const projects = await Promise.all(
 
 		<main>
 			<header class="page-head wrap">
-				<span class="eyebrow reveal">Tourism &amp; hospitality</span>
-				<h1 class="display page-title reveal">Helping places <span class="accent">tell their story.</span></h1>
-				<p class="lead reveal">
+				<span class="eyebrow">Tourism &amp; hospitality</span>
+				<h1 class="display page-title">Small hotels, online and bookable.</h1>
+				<p class="lead">
 					Websites, booking systems and content for homestays and retreats in the Eastern Himalaya, and
 					for a hotel on the Adriatic coast.
 				</p>
@@ -45,9 +45,9 @@ const projects = await Promise.all(
 						<span class="role-when">Mar 2023 – Jul 2025</span>
 					</div>
 					<div>
-						<h2 class="role-title">Digital Product Strategist &amp; Business Development Lead</h2>
+						<h2 class="role-title">Websites, bookings and content for small hotels</h2>
 						<p class="role-desc">
-							Freelance work putting small hospitality businesses online and helping them find guests.
+							Freelance work for homestays and retreats in Sikkim and Darjeeling.
 						</p>
 						<ul class="role-points">
 							<li>
@@ -61,7 +61,6 @@ const projects = await Promise.all(
 							</li>
 							<li>
 								Picked tools the owners could run themselves, with weak internet and no local tech support.
-								The platforms are still live and maintained.
 							</li>
 						</ul>
 					</div>
@@ -98,24 +97,12 @@ const projects = await Promise.all(
 </html>
 
 <style>
-	.page-head {
-		display: flex;
-		flex-direction: column;
-		gap: 24px;
-		padding-block: clamp(56px, 8vw, 104px) clamp(40px, 6vw, 64px);
-	}
-	.page-title {
-		font-size: clamp(44px, 6.5vw, 88px);
-		max-width: 960px;
-	}
 	.role {
 		display: grid;
 		grid-template-columns: minmax(180px, 1fr) 3fr;
 		gap: 24px 40px;
-		padding: clamp(28px, 4vw, 44px);
-		border-radius: var(--radius-lg);
-		background: var(--bg-elev);
-		border: 1px solid var(--rule);
+		padding-top: clamp(28px, 4vw, 44px);
+		border-top: 1px solid var(--rule);
 	}
 	.role-meta {
 		display: flex;

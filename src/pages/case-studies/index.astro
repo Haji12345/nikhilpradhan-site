@@ -2,7 +2,7 @@
 import BaseHead from '../../components/BaseHead.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../../consts';
+import { SITE_TITLE } from '../../consts';
 import CaseStudyList from '../../components/case/CaseStudyList.astro';
 import { getCaseStudies } from '../../lib/work';
 
@@ -14,146 +14,21 @@ const studies = await getCaseStudies();
 <html lang="en">
 	<head>
 		<BaseHead
-			title={`Case studies — ${SITE_TITLE}`}
-			description={`Case studies from the field. ${SITE_DESCRIPTION}`}
+			title={`Case studies | ${SITE_TITLE}`}
+			description="What the problem was, what I did and what I learned: building ApiCare in Sikkim, and measuring how far Himalayan airports really are."
 		/>
 	</head>
 	<body>
 		<Header />
 
-		<main class="wrap wrap-narrow">
-			<div class="archive-header">
-				<div class="hero-eyebrow">Case studies</div>
-				<h1 class="archive-title">Case studies</h1>
-				<p class="archive-sub">
-					What the problem was, what I did, and what I learned.
-				</p>
-			</div>
-
-			{
-				studies.length > 0 && (
-					<div class="studies">
-						<CaseStudyList entries={studies} />
-					</div>
-				)
-			}
-
+		<main class="wrap">
+			<header class="page-head">
+				<h1 class="display page-title">Case studies</h1>
+				<p class="lead">What the problem was, what I did, and what I learned.</p>
+			</header>
+			{studies.length > 0 && <CaseStudyList entries={studies} />}
 		</main>
 
 		<Footer />
 	</body>
 </html>
-
-<style>
-	.archive-header {
-		padding: 96px 0 56px;
-		border-bottom: 1px solid var(--rule);
-	}
-	.hero-eyebrow {
-		font-family: var(--font-mono), monospace;
-		font-size: 12px;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
-		color: var(--ink-faint);
-		margin-bottom: 24px;
-		display: flex;
-		align-items: center;
-		gap: 12px;
-	}
-	.hero-eyebrow::before {
-		content: '';
-		width: 8px;
-		height: 8px;
-		border-radius: 50%;
-		background: var(--accent-fill);
-	}
-	.archive-title {
-		font-family: var(--font-serif), Georgia, serif;
-		font-weight: 720;
-		font-size: clamp(38px, 5.5vw, 56px);
-		letter-spacing: -0.045em;
-		line-height: 1.08;
-		margin-bottom: 20px;
-		color: var(--ink);
-	}
-	.archive-sub {
-		font-family: var(--font-serif), Georgia, serif;
-		font-size: 19px;
-		color: var(--ink-soft);
-	}
-
-	.studies {
-		padding-top: 48px;
-	}
-	.post-list {
-		list-style: none;
-		padding: 64px 0;
-		margin: 0;
-	}
-	.post-item {
-		border-top: 1px solid var(--rule-soft);
-	}
-	.post-item:first-child {
-		border-top: none;
-	}
-	.post-link {
-		display: grid;
-		grid-template-columns: 80px 1fr;
-		gap: 24px;
-		align-items: baseline;
-		padding: 28px 16px;
-		margin: 0 -16px;
-		border-radius: 2px;
-		transition: background 0.2s;
-		text-decoration: none;
-		color: inherit;
-	}
-	.post-link:hover {
-		background: var(--bg-elev);
-		opacity: 1;
-	}
-	.post-link:hover .post-title {
-		color: var(--accent);
-	}
-	.post-date {
-		font-family: var(--font-mono), monospace;
-		font-size: 11px;
-		color: var(--ink-faint);
-		letter-spacing: 0.05em;
-		padding-top: 6px;
-		text-transform: uppercase;
-	}
-	.post-content {
-		display: flex;
-		flex-direction: column;
-		gap: 6px;
-	}
-	.post-title {
-		font-family: var(--font-serif), Georgia, serif;
-		font-size: 22px;
-		line-height: 1.25;
-		font-weight: 720;
-		color: var(--ink);
-		letter-spacing: -0.03em;
-		transition: color 0.2s;
-	}
-	.post-teaser {
-		font-family: var(--font-sans), sans-serif;
-		font-size: 15px;
-		color: var(--ink-soft);
-		line-height: 1.5;
-	}
-	@media (max-width: 640px) {
-		.archive-header {
-			padding: 64px 0 48px;
-		}
-		.archive-title {
-			font-size: 36px;
-		}
-		.post-link {
-			grid-template-columns: 1fr;
-			gap: 6px;
-			padding: 20px 16px;
-		}
-	}
-</style>

@@ -1,6 +1,6 @@
 ---
 /**
- * Swipeable photo/video carousel with prev/next buttons and an "01 / 04" counter.
+ * Swipeable photo/video carousel with prev/next buttons and dots.
  * - Uses native CSS scroll-snap (works with touch, trackpad and keyboard; no library).
  * - Videos are silent loops that play only while their slide is showing and on screen,
  *   and never autoplay for people who prefer reduced motion.
@@ -15,11 +15,10 @@ type Item =
 interface Props {
 	items: Item[];
 	label: string; // accessible name, e.g. project name
-	placeholder?: string; // text shown when there is no media yet
 	ratio?: string; // CSS aspect-ratio, default 4 / 3
 }
 
-const { items, label, placeholder = label, ratio = '4 / 3' } = Astro.props;
+const { items, label, ratio = '4 / 3' } = Astro.props;
 const total = items.length;
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -32,41 +31,37 @@ const slides = await Promise.all(
 ---
 
 <div class="mc media-frame" style={`aspect-ratio: ${ratio}`} data-carousel role="region" aria-roledescription="carousel" aria-label={label}>
-	{
-		total === 0 ? (
-			<div class="media-placeholder">{placeholder}</div>
-		) : (
-			<>
-				<div class="mc-track" tabindex="0">
-					{slides.map((s, i) => (
-						<div class="mc-slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${total}`}>
-							{s.type === 'image' ? (
-								<Image src={s.src} alt={s.alt} width={1000} loading={i === 0 ? 'eager' : 'lazy'} />
-							) : (
-								<video src={s.src} poster={s.posterUrl} muted loop playsinline preload="none" aria-label={s.alt}></video>
-							)}
-						</div>
-					))}
-				</div>
-				{total > 1 && (
-					<>
-						<span class="media-badge mc-count" aria-live="polite">
-							<span data-current>01</span> / {pad(total)}
-						</span>
-						<button class="mc-btn mc-prev" type="button" aria-label="Previous">←</button>
-						<button class="mc-btn mc-next" type="button" aria-label="Next">→</button>
-						<div class="mc-dots" aria-hidden="true">
-							{slides.map((_, i) => <span class:list={['mc-dot', { on: i === 0 }]} />)}
-						</div>
-					</>
+	<div class="mc-track" tabindex="0">
+		{slides.map((s, i) => (
+			<div class="mc-slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${total}`}>
+				{s.type === 'image' ? (
+					<Image src={s.src} alt={s.alt} widths={[400, 700, 1000]} sizes="(max-width: 720px) 100vw, 380px" loading={i === 0 ? 'eager' : 'lazy'} />
+				) : (
+					<video src={s.src} poster={s.posterUrl} muted loop playsinline preload="none" aria-label={s.alt}></video>
 				)}
-			</>
-		)
-	}
+			</div>
+		))}
+	</div>
+	{total > 1 && (
+		<>
+			{slides.some((s) => s.type === 'video') && (
+				<button class="mc-toggle" type="button" data-toggle hidden>Pause</button>
+			)}
+			<span class="mc-count" aria-live="polite">
+				<span data-current>01</span> / {pad(total)}
+			</span>
+			<button class="mc-btn mc-prev" type="button" aria-label="Previous">←</button>
+			<button class="mc-btn mc-next" type="button" aria-label="Next">→</button>
+			<div class="mc-dots" aria-hidden="true">
+				{slides.map((_, i) => <span class:list={['mc-dot', { on: i === 0 }]} />)}
+			</div>
+		</>
+	)}
 </div>
 
 <script>
 	const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const saveData = Boolean((navigator as { connection?: { saveData?: boolean } }).connection?.saveData);
 
 	document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
 		const track = root.querySelector<HTMLElement>('.mc-track');
@@ -76,18 +71,25 @@ const slides = await Promise.all(
 		const dots = Array.from(root.querySelectorAll<HTMLElement>('.mc-dot'));
 		let index = 0;
 		let onScreen = false;
+		// Films start by themselves only when motion and data are welcome; the button always works.
+		let playing = !reduce && !saveData;
+		const toggle = root.querySelector<HTMLButtonElement>('[data-toggle]');
 
 		const syncVideos = () => {
 			slides.forEach((slide, i) => {
 				const v = slide.querySelector('video');
 				if (!v) return;
-				if (i === index && onScreen && !reduce) {
+				if (i === index && onScreen && playing) {
 					v.preload = 'auto';
 					v.play().catch(() => {});
 				} else {
 					v.pause();
 				}
 			});
+			if (toggle) {
+				toggle.hidden = !slides[index].querySelector('video');
+				toggle.textContent = playing ? 'Pause' : 'Play';
+			}
 		};
 
 		const setIndex = (i: number) => {
@@ -118,6 +120,10 @@ const slides = await Promise.all(
 			const next = Math.max(0, Math.min(slides.length - 1, index + dir));
 			track.scrollTo({ left: slides[next].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
 		};
+		toggle?.addEventListener('click', () => {
+			playing = !playing;
+			syncVideos();
+		});
 		root.querySelector('.mc-prev')?.addEventListener('click', () => go(-1));
 		root.querySelector('.mc-next')?.addEventListener('click', () => go(1));
 		track.addEventListener('keydown', (e) => {
@@ -166,6 +172,34 @@ const slides = await Promise.all(
 		cursor: pointer;
 		opacity: 0;
 		transition: opacity 0.2s, transform 0.2s;
+	}
+	/* Read out to screen readers; the dots show the same thing. */
+	.mc-count {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+	.mc-toggle {
+		position: absolute;
+		top: 12px;
+		right: 12px;
+		z-index: 2;
+		min-height: 32px;
+		padding: 0 14px;
+		border: none;
+		border-radius: 999px;
+		background: rgba(17, 17, 15, 0.8);
+		color: #fff;
+		font: inherit;
+		font-size: 13px;
+		font-weight: 650;
+		cursor: pointer;
+	}
+	.mc-toggle[hidden] {
+		display: none;
 	}
 	.mc-prev {
 		right: 64px;

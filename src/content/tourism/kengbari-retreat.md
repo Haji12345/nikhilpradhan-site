@@ -3,7 +3,6 @@ name: 'Kengbari Retreat'
 place: 'Gangtok, Sikkim, India'
 engagement: 'Independent Consultant'
 role: 'Digital systems, website and brand, from zero'
-services: ['Website design', 'Brand presence', 'eZee + channel manager', 'OTA onboarding', 'Social media', 'Growth strategy']
 link: { href: 'https://kengbari.com', label: 'kengbari.com' }
 instagram: 'https://www.instagram.com/kengbari.retreat/'
 order: 2

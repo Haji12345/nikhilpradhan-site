@@ -3,8 +3,8 @@ name: 'Kunjham Retreat'
 place: 'Gangtok, Sikkim, India'
 engagement: 'Independent Consultant'
 role: 'Website and social media'
-services: ['Website design', 'Social media', 'Customer acquisition']
-link: { href: 'https://kunjham.in', label: 'kunjham.in' }
+# kunjham.in returned HTTP 503 on 26 Dec 2026. Put the link back once the site is up:
+# link: { href: 'https://kunjham.in', label: 'kunjham.in' }
 order: 3
 # period: 'YYYY'
 instagram: 'https://www.instagram.com/kunjhamretreat/'
@@ -23,5 +23,5 @@ media:
     poster: '../../assets/photos/kunjham/poolside-poster.jpg'
     alt: 'Walking past the poolside loungers at Kunjham Retreat'
 ---
-Built kunjham.in and ran the brand's social media, from planning and posting to the content
+Built the retreat's website and ran the brand's social media, from planning and posting to the content
 that brought guests in.

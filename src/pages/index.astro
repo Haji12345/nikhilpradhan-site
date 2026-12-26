@@ -1,691 +1,284 @@
 ---
-import { Image } from 'astro:assets';
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
-import { getCaseStudies, getTourismProjects } from '../lib/work';
-import heroImage from '../assets/sikkim-hero.jpg';
-import MediaCarousel from '../components/tourism/MediaCarousel.astro';
-import honeycomb from '../assets/photos/apicare-honeycomb.jpg';
-import apicareLogo from '../assets/photos/apicare/apicare-logo.jpg';
-import apicareFilm from '../assets/photos/apicare/film-poster.jpg';
-import farmledgerMark from '../assets/photos/farmledger/farmledger-mark.jpg';
-import istriaHilltop from '../assets/photos/porec/istria-hilltop-town-poster.jpg';
-import kengbariFreshAir from '../assets/photos/kengbari/fresh-air-poster.jpg';
-import greenHamletAerial from '../assets/photos/green-hamlet/aerial.jpg';
-import kunjhamPool from '../assets/photos/kunjham/pool-from-above.jpg';
+// The homepage is one small handmade figure with four outfits. Everything it needs lives together:
+// code and styles in src/figure, pictures, films and 3D shapes in public/figure.
+import { getImage } from 'astro:assets';
+import HeadMeta from '../components/HeadMeta.astro';
+import portrait from '../assets/sikkim-hero.jpg';
+import { SITE_TITLE, SITE_DESCRIPTION, SITE_URL } from '../consts';
+import '../figure/style.css';
+import '../figure/extra.css';
 
-// Feature the strongest published case study on the homepage.
-const caseStudies = (await getCaseStudies())
-	.filter((entry) => entry.data.featured)
-	.slice(0, 1);
-
-const tourismCount = (await getTourismProjects()).length;
-
-const stats = [
-	{ value: '150+', label: 'Smallholder farmers' },
-	{ value: '3', label: 'Himalayan districts' },
-	{ value: '5 yrs', label: 'Building ApiCare' },
-	{ value: '0', label: 'KPMG audit findings, 3 cycles' },
-	{ value: '5', label: 'RAMP training sites, 2026–27' },
-];
-
-const ventures = [
-	{
-		href: 'https://www.apicare.co.in',
-		external: true,
-		tag: 'Founder · 2021 →',
-		name: 'ApiCare',
-		desc: 'A honey business in Sikkim that buys from smallholder beekeepers. I founded it in 2021 and built the systems it runs on, from production and supply chain to training and sales. In 2025 the Government of India (Dept. of Commerce & Industries, Sikkim) chose it as a training partner under RAMP, a World Bank-financed MSME programme. I am now leading the second round of that training, at five locations. No findings in any KPMG review cycle so far.',
-		stats: ['RAMP training partner', '125+ trained under RAMP', '150+ farmer network'],
-		links: [
-			{ href: 'https://www.apicare.co.in', label: 'apicare.co.in' },
-			{ href: 'https://www.instagram.com/apicare/', label: '@apicare', instagram: true },
-		],
-		media: [
-			{ type: 'video' as const, src: '/video/apicare-film.mp4', poster: apicareFilm, alt: 'ApiCare film: harvesting comb honey and the bottled Himalayan Forest Honey at a market stall' },
-			{ type: 'image' as const, src: honeycomb, alt: 'Wild honeycomb resting on moss in Sikkim' },
-			{ type: 'image' as const, src: apicareLogo, alt: 'ApiCare logo: Taste the Essence of the Himalayas' },
-		],
-	},
-	{
-		href: 'https://farmledger-demo-0pszpz.azurewebsites.net',
-		external: true,
-		tag: 'In build · 2026',
-		name: 'FarmLedger',
-		desc: 'My MBA thesis project: a record-keeping platform for very small farms. It logs each sale a farmer makes to customers, businesses and FPOs, and AI turns that history into a credit profile a bank could lend against.',
-		stats: ['150+ farmers', 'MBA thesis project', 'Live prototype'],
-		links: [{ href: 'https://farmledger-demo-0pszpz.azurewebsites.net', label: 'Try the live demo' }],
-		media: [{ type: 'image' as const, src: farmledgerMark, alt: 'FarmLedger mark' }],
-	},
-	{
-		href: '/tourism',
-		external: false,
-		tag: 'Consulting · 2023 →',
-		name: 'Tourism & Hospitality',
-		desc: 'Websites, booking systems and social media for homestays and retreats in Sikkim and Darjeeling. In 2026, social media for Hotel Poreč in Croatia.',
-		stats: [`${tourismCount} projects`, 'Web design', 'Social media'],
-		links: [{ href: '/tourism', label: 'See the projects' }],
-		media: [
-			{ type: 'video' as const, src: '/video/porec-istria-hilltop-town.mp4', poster: istriaHilltop, alt: 'Drone shot of a hilltop town in Istria, Croatia' },
-			{ type: 'video' as const, src: '/video/kengbari-fresh-air.mp4', poster: kengbariFreshAir, alt: 'Kengbari Retreat, Gangtok' },
-			{ type: 'image' as const, src: greenHamletAerial, alt: 'Aerial view of Green Hamlet, Gangtok' },
-			{ type: 'image' as const, src: kunjhamPool, alt: 'Pool at Kunjham Retreat, Gangtok' },
-		],
-	},
-];
+// Search engines: who this page is about. Confirmed facts only.
+const photo = await getImage({ src: portrait, width: 800, format: 'jpg' });
+const person = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: SITE_TITLE,
+	url: SITE_URL,
+	image: new URL(photo.src, SITE_URL).href,
+	email: 'mailto:hello@nikhilpradhan.in',
+	description: SITE_DESCRIPTION,
+	sameAs: ['https://www.linkedin.com/in/nikhil-jabez-pradhan/'],
+	affiliation: [
+		{ '@type': 'Organization', name: 'ApiCare', url: 'https://www.apicare.co.in' },
+		{ '@type': 'CollegeOrUniversity', name: 'HEC Liège' },
+	],
+};
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+		<meta name="theme-color" content="#3f5b52" />
+		<HeadMeta title={`${SITE_TITLE} | Digital transformation and operations`} description={SITE_DESCRIPTION} />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+		<noscript><style is:inline>#c{display:none!important}#still{left:0;top:13svh;width:min(60vw,94svh);height:auto}.arrows,.sheet .open,.flyrow,[data-swap],.sr{display:none!important}.sheet[hidden]{display:block!important}.sheet+.sheet{margin-top:14px}dialog{display:block!important;position:static!important;width:auto!important;max-width:760px!important;height:auto!important;max-height:none!important;margin:24px auto!important;overflow:visible!important}.page{height:auto!important;overflow:visible!important;position:relative}.shut{display:none!important}.two{position:static!important}@media(max-width:899px){#still{top:104px;width:min(100%,440px);left:max(0px,calc(50% - 220px))}}.sheet::before{content:attr(aria-label);display:block;font:400 19px/1.3 var(--serif);margin-bottom:4px}video[data-poster='/figure/media/apicare-film.webp']{background:url(/figure/media/apicare-film.webp) center/cover}video[data-poster='/figure/media/kengbari-fresh-air.webp']{background:url(/figure/media/kengbari-fresh-air.webp) center/cover}video[data-poster='/figure/media/kunjham-poolside.webp']{background:url(/figure/media/kunjham-poolside.webp) center/cover}video[data-poster='/figure/media/kengbari-website-film.webp']{background:url(/figure/media/kengbari-website-film.webp) center/cover}video[data-poster='/figure/media/morocco.webp']{background:url(/figure/media/morocco.webp) center/cover}video[data-poster='/figure/media/cairo.webp']{background:url(/figure/media/cairo.webp) center/cover}video[data-poster='/figure/media/dahab.webp']{background:url(/figure/media/dahab.webp) center/cover}video[data-poster='/figure/media/strasbourg-colmar.webp']{background:url(/figure/media/strasbourg-colmar.webp) center/cover}video[data-poster='/figure/media/porec-old-town.webp']{background:url(/figure/media/porec-old-town.webp) center/cover}video[data-poster='/figure/media/porec-hilltop.webp']{background:url(/figure/media/porec-hilltop.webp) center/cover}</style></noscript>
 	</head>
-	<body>
-		<Header />
+	<body data-who="builder">
+<div class="stage" id="stage"><canvas id="c" aria-hidden="true"></canvas><img id="still" src="/figure/assets/still-builder.webp" alt=""></div>
+<div class="flash" id="flash" aria-hidden="true"></div>
 
-		<main>
-			<!-- HERO -->
-			<section class="hero wrap">
-				<div class="hero-copy">
-					<span class="eyebrow reveal">Digital transformation · Operations · Data</span>
-					<h1 class="display hero-title reveal">
-						Building where the <span class="accent">rails</span> don't exist yet.
-					</h1>
-					<p class="lead reveal">
-						I started ApiCare in Sikkim in 2021 and built its honey supply chain with 150+ smallholder
-						farmers, from the farm work to the systems, reports and funding behind it. I also put small
-						hotels online for the first time. Now I'm building FarmLedger and finishing an Erasmus Mundus
-						MBA in Impact Entrepreneurship.
-					</p>
-					<div class="hero-actions reveal">
-						<a href="mailto:hello@nikhilpradhan.in" class="btn">Get in touch <span aria-hidden="true">↗</span></a>
-						<a href="#work" class="link-arrow">View work <span aria-hidden="true">↓</span></a>
-					</div>
-				</div>
+<header class="top">
+  <p class="name">Nikhil Pradhan <small>From Sikkim, living in Liège</small></p>
+  <div class="far"><nav class="site up" aria-label="More pages"><a href="/case-studies/">Case studies</a><a href="/about/">About</a><a href="https://www.linkedin.com/in/nikhil-jabez-pradhan/">LinkedIn</a></nav><a class="mail" href="mailto:hello@nikhilpradhan.in">hello@nikhilpradhan.in</a></div>
+</header>
 
-				<figure class="hero-media media-frame reveal">
-					<Image src={heroImage} alt="Nikhil Pradhan, in a navy suit, standing against a brick wall" width={900} loading="eager" fetchpriority="high" />
-					<figcaption class="hero-card">
-						<span class="hero-card-label">Now</span>
-						<span>Liège, Belgium · Graduating Dec 2026</span>
-						<span class="hero-card-sub">Internships now · full-time from March 2027</span>
-						<span class="hero-card-sub">English · Hindi · Nepali · French (A2)</span>
-					</figcaption>
-				</figure>
-			</section>
+<main class="desk" id="desk">
+  <div class="arrows" role="group" aria-label="Change outfit">
+    <button type="button" id="prev" aria-label="Previous outfit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 8 12l6.5 7"/></svg></button>
+    <button type="button" id="next" aria-label="Next outfit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 6.5 7-6.5 7"/></svg></button>
+  </div>
+  <div class="col">
+    <h1>One of me, four sets of clothes.</h1>
+    <p class="lead">I get non-technical teams working on new systems<span>: I set up the tool, train the users, and report the results</span>. <em>From Sikkim, living in Liège.</em></p>
+    <ul class="pick" id="pick" aria-label="Choose an outfit">
+      <li><button type="button" data-k="builder" aria-pressed="true"><b><i>The </i>builder</b></button></li>
+      <li><button type="button" data-k="photographer" aria-pressed="false"><b><i>The </i>photographer</b></button></li>
+      <li><button type="button" data-k="cook" aria-pressed="false"><b><i>The </i>cook</b></button></li>
+      <li><button type="button" data-k="analyst" aria-pressed="false"><b><i>The </i>analyst</b></button></li>
+    </ul>
+    <div class="tag" id="tag">
+      <section class="sheet" data-k="builder" aria-label="The builder">
+        <dl><div><dt>Wearing</dt><dd>Dungarees, a tool belt, sleeves up</dd></div><div><dt>Carrying</dt><dd>A phone and a hammer. The hive and the honey stay close.</dd></div><div><dt>Has done</dt><dd>Founder of <a href="https://www.apicare.co.in">ApiCare</a>. Digital transformation consultant for four hotels.</dd></div></dl>
+        <button type="button" class="open" data-open="builder">Open the builder</button>
+      </section>
+      <section class="sheet" data-k="photographer" aria-label="The photographer" hidden>
+        <dl><div><dt>Wearing</dt><dd>A field jacket and a long scarf</dd></div><div><dt>Carrying</dt><dd>A camera, a tripod, my own prints</dd></div><div><dt>Has done</dt><dd>Pictures and films from trips. Hotel video in Poreč.</dd></div></dl>
+        <button type="button" class="open" data-open="photographer">Open the photographer</button>
+        <div class="flyrow"><button type="button" id="fly"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l6.2 2.6M21 3l-6.8 18-5-7.9M21 3 9.2 13.1"/></svg>Fly somewhere else</button><p>Now in <b id="fly-place" aria-live="polite">Morocco</b></p></div>
+      </section>
+      <section class="sheet" data-k="cook" aria-label="The cook" hidden>
+        <dl><div><dt>Wearing</dt><dd>A striped apron, towel on the shoulder</dd></div><div><dt>Carrying</dt><dd>A pan and a wooden spoon. The honey is ours.</dd></div><div><dt>In short</dt><dd>I cook.</dd></div></dl>
+        <button type="button" class="open" data-open="cook">Open the cook</button>
+      </section>
+      <section class="sheet" data-k="analyst" aria-label="The analyst" hidden>
+        <dl><div><dt>Wearing</dt><dd>A cable-knit jumper and a pencil</dd></div><div><dt>Carrying</dt><dd>A magnifier and a notebook. The maps stay close.</dd></div><div><dt>Has done</dt><dd>Two case studies: an airport, and building ApiCare.</dd></div></dl>
+        <button type="button" class="open" data-open="analyst">Open the analyst</button>
+      </section>
+    </div>
+    <a class="cv" href="/cv.pdf"><img src="/figure/assets/suit.webp" width="84" height="92" alt="Nikhil Pradhan in a navy suit, arms folded"><span><b>In a hurry? The CV</b><small>Full-time from March 2027. Work permits for Belgium and the Netherlands.</small></span></a>
+    <nav class="site down" aria-label="More pages"><a href="/case-studies/">Case studies</a><a href="/about/">About</a><a href="https://www.linkedin.com/in/nikhil-jabez-pradhan/">LinkedIn</a></nav>
+  </div>
+  <p class="sr" id="live" aria-live="polite"></p>
+</main>
 
-			<!-- STATS -->
-			<section class="wrap" aria-label="Key numbers">
-				<dl class="stats">
-					{
-						stats.map((s) => (
-							<div class="stat">
-								<dt>{s.label}</dt>
-								<dd>{s.value}</dd>
-							</div>
-						))
-					}
-				</dl>
-			</section>
+<dialog id="d-builder" aria-labelledby="h-builder"><div class="page">
+  <button type="button" class="shut" aria-label="Close and go back to the outfits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <p class="who">The builder</p>
+  <h2 id="h-builder">Founder and consultant</h2>
+  <nav class="two" aria-label="The two stories">
+    <a href="#s-farm" data-jump="farm" aria-current="true"><img src="/figure/assets/comb.webp" width="560" height="380" loading="lazy" alt=""><span>Founder<small>ApiCare</small></span></a>
+    <a href="#s-hotels" data-jump="hotels"><img src="/figure/media/kengbari-website-film.webp" width="960" height="540" loading="lazy" alt=""><span>Digital Transformation Consultant<small>Four hotels</small></span></a>
+  </nav>
 
-			<!-- WORK -->
-			<section class="section wrap" id="work">
-				<div class="section-head">
-					<span class="eyebrow">Selected work</span>
-					<div>
-						<h2 class="h2">What I've built.</h2>
-						<p>ApiCare is the honey supply chain. FarmLedger is the record that could make its farmers bankable. Alongside both, I've done digital work for hotels and homestays.</p>
-					</div>
-				</div>
+  <section class="story" id="s-farm" data-scene="farm" aria-labelledby="h-farm">
+    <h3 class="big" id="h-farm" tabindex="-1">Founder, ApiCare</h3>
+    <p class="role">Himalayan honey, from more than 150 beekeepers in three districts.</p>
+    <ol class="steps" id="steps" data-story="farm">
+      <li><button type="button" data-s="0" aria-pressed="true"><b>One big farm</b><span>I put 200 to 300 hives on one farm. The design was made for a different bee, on flat land. I had copied it.</span></button></li>
+      <li><button type="button" data-s="1" aria-pressed="false"><b>The bees left</b><span>Ours are native bees. They had not read the design.</span></button></li>
+      <li><button type="button" data-s="2" aria-pressed="false"><b>Back to the villages</b><span>I rebuilt it as clusters of 20 to 50 hives, each in a village and run by the villagers. I trained them to do it.</span></button></li>
+    </ol>
+    <p class="after">That training is what brought the government in.</p>
+    <figure class="film square" data-film="sound">
+      <div class="reel"><video controls playsinline preload="none" width="720" height="770" data-poster="/figure/media/apicare-film.webp" aria-label="The ApiCare film: bees and comb in a hive, then the bottled honey on a market stall"><source src="/figure/media/apicare-film.mp4" type="video/mp4"></video></div>
+      <figcaption><b>The ApiCare film</b>From the hive to the market stall. 35 seconds. <a href="https://www.apicare.co.in">apicare.co.in</a></figcaption>
+    </figure>
+    <article class="job"><img src="/figure/assets/jars.webp" width="560" height="380" loading="lazy" alt="Jars of ApiCare Himalayan forest honey on a table">
+      <h4>ApiCare</h4><p>I founded it in 2021. It is a social venture that buys honey from more than 150 smallholder beekeepers across three districts. We pay Rs 1,000 to 1,100 a kilo, in cash, on collection. The bulk rate is Rs 350.</p><p>The team in India has run it since September 2026. I advise.</p><p><a href="https://www.apicare.co.in">apicare.co.in</a></p></article>
+  </section>
 
-				<div class="venture-grid">
-					{
-						ventures.map((v, i) => (
-							<article class="venture">
-								<MediaCarousel items={v.media} label={v.name} ratio="4 / 5" />
-								<div class="venture-body">
-									<div class="venture-top">
-										<span class="venture-tag">{v.tag}</span>
-									</div>
-									<h3 class="venture-name">
-										<a href={v.href} {...(v.external ? { target: '_blank', rel: 'noopener' } : {})}>
-											{v.name} <span class="venture-arrow" aria-hidden="true">{v.external ? '↗' : '→'}</span>
-										</a>
-									</h3>
-									<p class="venture-desc">{v.desc}</p>
-									<ul class="venture-stats">
-										{v.stats.map((s) => (
-											<li>{s}</li>
-										))}
-									</ul>
-									<div class="venture-links">
-										{v.links.map((l) => (
-											<a href={l.href} {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
-												{'instagram' in l && l.instagram && (
-													<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg>
-												)}
-												{l.label}
-											</a>
-										))}
-									</div>
-								</div>
-							</article>
-						))
-					}
-				</div>
-			</section>
+  <section class="story" id="s-hotels" data-scene="hotels" aria-labelledby="h-hotels">
+    <h3 class="big" id="h-hotels" tabindex="-1">Digital Transformation Consultant</h3>
+    <p class="role">For four hotels in Sikkim and Darjeeling.</p>
+    <ol class="steps" data-story="hotels">
+      <li><button type="button" data-s="0" aria-pressed="false"><b>Not online at all</b><span>Four small places to stay in Sikkim and Darjeeling. You could not look them up, and you could not book them online.</span></button></li>
+      <li><button type="button" data-s="1" aria-pressed="false"><b>Something to look at</b><span>Websites, photographs, films and social media. Now people could see where they would be sleeping. For Hosanna it was advice, and a plan for what to post.</span></button></li>
+      <li><button type="button" data-s="2" aria-pressed="false"><b>A way to book</b><span>I put the rooms on booking sites. A channel manager called eZee kept every calendar the same, and bookings became automatic.</span></button></li>
+      <li><button type="button" data-s="3" aria-pressed="false"><b>Over to the owners</b><span>The internet is weak there and there is no tech support nearby. So I chose tools the owners could run without me.</span></button></li>
+    </ol>
+    <p class="after">I did this as an independent consultant, from March 2023 to July 2025.</p>
+    <nav class="strip" aria-label="Films from the hotels">
+      <a href="#f-website" data-film-link><img src="/figure/media/kengbari-website-film.webp" width="960" height="540" loading="lazy" alt=""><span><b>Kengbari</b>The website film</span></a>
+      <a href="#f-air" data-film-link><img src="/figure/media/kengbari-fresh-air.webp" width="720" height="1280" loading="lazy" alt=""><span><b>Kengbari</b>Fresh air</span></a>
+      <a href="#f-pool" data-film-link><img src="/figure/media/kunjham-poolside.webp" width="720" height="1280" loading="lazy" alt=""><span><b>Kunjham</b>By the pool</span></a>
+    </nav>
 
-			<!-- STATEMENT BAND -->
-			<section class="band" aria-label="Approach">
-				<div class="wrap band-inner">
-					<h2 class="display band-title">
-						Most of it I learned<br /><span class="band-accent">in the field.</span>
-					</h2>
-					<div class="band-copy">
-						<p>
-							Under RAMP, ApiCare worked with government officials, went through KPMG audit cycles and
-							trained smallholder farmers. Before that, I set up websites, booking systems and reporting
-							for small hotels that had none.
-						</p>
-						<p>
-							I want to do this kind of digital transformation work, on systems, reporting and data, inside
-							a larger organisation.
-						</p>
-						<a href="/about" class="btn band-btn">More about me <span aria-hidden="true">→</span></a>
-					</div>
-				</div>
-			</section>
+    <div class="part">
+      <h4>Consultation</h4>
+      <div class="beside">
+        <figure class="film tall" id="f-air" tabindex="-1" data-film="sound">
+          <div class="reel"><video controls playsinline preload="none" width="720" height="1280" data-poster="/figure/media/kengbari-fresh-air.webp" aria-label="Kengbari fresh air reel: the forest, the wood-fired oven and seats by the pool"><source src="/figure/media/kengbari-fresh-air.mp4" type="video/mp4"></video></div>
+          <figcaption><b>Fresh air</b>A reel for Kengbari Retreat, Gangtok. 10 seconds.</figcaption>
+        </figure>
+        <div>
+          <p class="for">Kengbari Retreat</p><p>I made the growth plan and ran the social media behind the bookings.</p>
+          <p class="for">Hosanna Homestay, Darjeeling</p><p>I advised the owners on growing online, and set the plan for what to post.</p>
+        </div>
+      </div>
+    </div>
 
-			<!-- CASE STUDY PREVIEW -->
-			{
-				caseStudies.length > 0 && (
-					<section class="case-preview section wrap" aria-labelledby="case-preview-title">
-						<div class="case-preview-head">
-							<div>
-								<span class="eyebrow">Case study</span>
-								<h2 id="case-preview-title" class="h2">How the work actually went.</h2>
-								<p>Each case covers the problem, what I tried, what went wrong and what I'd tell someone doing the same work.</p>
-							</div>
-							<a href="/case-studies" class="btn case-preview-all">View all case studies <span aria-hidden="true">→</span></a>
-						</div>
+    <div class="part">
+      <h4>Brand design</h4>
+      <p>Photographs, films, websites and social media, so these three places each had a look of their own online.</p>
+      <p><b>Green Hamlet, Gangtok.</b> I took the photographs and built the website around them.</p>
+      <figure class="slides" data-slides aria-roledescription="slideshow" aria-label="My photographs of Green Hamlet">
+        <div class="mount">
+          <div class="slide" data-name="From the air"><img src="/figure/media/green-hamlet-aerial.webp" width="1080" height="608" loading="lazy" alt="Green Hamlet from the air, with its red roofs and garden lawn"></div>
+          <div class="slide" data-name="A cottage"><img src="/figure/media/green-hamlet-cottage.webp" width="1080" height="608" loading="lazy" alt="A cottage with a red roof among the trees"></div>
+          <div class="slide duo" data-name="The garden walk, and the lounge"><img src="/figure/media/green-hamlet-garden-walkway.webp" width="536" height="608" loading="lazy" alt="A garden walkway with a stone wall and hanging bells"><img src="/figure/media/green-hamlet-lounge.webp" width="536" height="608" loading="lazy" alt="A lounge with sofas and tall windows onto the hills"></div>
+        </div>
+        <figcaption><b>My photographs of Green Hamlet</b><a href="https://greenhamlet.in">greenhamlet.in</a></figcaption>
+      </figure>
+      <div class="beside flip">
+        <figure class="film tall" id="f-pool" tabindex="-1" data-film="silent">
+          <div class="reel"><video controls muted loop playsinline preload="none" width="720" height="1280" data-poster="/figure/media/kunjham-poolside.webp" aria-label="Kunjham poolside: someone walks past the loungers beside a bright blue pool"><source src="/figure/media/kunjham-poolside.mp4" type="video/mp4"></video></div>
+          <figcaption><b>By the pool</b>Kunjham Retreat, Gangtok.</figcaption>
+        </figure>
+        <div>
+          <p class="for">Kunjham Retreat</p><p>I built the website and ran the social media, from planning to posting.</p>
+        </div>
+      </div>
+      <div class="beside print">
+        <figure class="prints"><img src="/figure/media/kengbari-interior.webp" width="560" height="560" loading="lazy" alt="A bright room at Kengbari with timber details and a tree growing up through it"></figure>
+        <div>
+          <p class="for">Kengbari Retreat</p><p>It had no presence online. I built that from nothing. The tree in the picture grows up through the room.</p>
+        </div>
+      </div>
+    </div>
 
-						{caseStudies.map((entry) => (
-							<a href={`/case-studies/${entry.id}/`} class="case-preview-card">
-								<span class="case-preview-number">01</span>
-								<div class="case-preview-main">
-									<span class="case-preview-meta">{entry.data.organisation} · {entry.data.period}</span>
-									<h3>{entry.data.title}</h3>
-									<p>{entry.data.summary}</p>
-									<span class="case-preview-cta">Read the case study <span aria-hidden="true">↗</span></span>
-								</div>
-							</a>
-						))}
-					</section>
-				)
-			}
+    <div class="part">
+      <h4>Digital transformation</h4>
+      <p><b>Kengbari Retreat, Gangtok.</b> The whole digital side: the website, eZee and the channel manager, and the listings on booking sites.</p>
+      <figure class="film" id="f-website" tabindex="-1" data-film="silent">
+        <div class="reel"><video controls muted loop playsinline preload="none" width="1280" height="720" data-poster="/figure/media/kengbari-website-film.webp" aria-label="Kengbari website film: the retreat from the air, wood-fired pizza and a thali"><source src="/figure/media/kengbari-website-film.mp4" type="video/mp4"></video></div>
+        <figcaption><b>The film I made for the Kengbari website</b>33 seconds, no sound. <a href="https://kengbari.com">kengbari.com</a></figcaption>
+      </figure>
+      <p>I also built the websites for Kunjham Retreat and Green Hamlet. I made all three in WordPress.</p>
+    </div>
 
-			<!-- CTA -->
-			<section class="wrap cta-wrap" id="about">
-				<div class="cta">
-					<div>
-						<span class="eyebrow cta-eyebrow">About</span>
-						<h2 class="display cta-title">Let's talk.</h2>
-						<p class="cta-text">
-							I founded ApiCare in 2021 and still run its systems and its government training work. I'm in the last semester of an Erasmus
-							Mundus MBA (Croatia, Lithuania, Belgium) and graduate in December 2026. I can start an
-							internship now, or a full-time role from March 2027.
-						</p>
-					</div>
-					<div class="cta-actions">
-						<a href="mailto:hello@nikhilpradhan.in" class="btn cta-btn">hello@nikhilpradhan.in <span aria-hidden="true">↗</span></a>
-						<div class="cta-links">
-							<a href="/about">Full bio</a>
-							<a href="/cv.pdf">CV (PDF)</a>
-							<a href="https://www.linkedin.com/in/nikhil-jabez-pradhan/" target="_blank" rel="noopener">LinkedIn</a>
-						</div>
-					</div>
-				</div>
-			</section>
-		</main>
+    <div class="sums" role="group" aria-label="What the four reached together">
+      <p><b>3M+</b><span>views</span></p><p><b>300K+</b><span>clicks</span></p>
+    </div>
+    <p class="scope">All four places together, across Instagram, Meta, the websites and the booking listings. I worked with SEO, Meta Business Suite and Google Analytics.</p>
+  </section>
 
-		<Footer />
+  <section class="story rest" data-scene="rest" aria-labelledby="h-rest">
+    <h3 id="h-rest">What else I have built</h3>
+    <article class="job side"><img src="/figure/assets/login.webp" width="300" height="525" loading="lazy" alt="The FarmLedger login screen, where the app is called Gaon Khata">
+      <div><h4>FarmLedger</h4><p>My master's thesis: a ledger of deliveries and payments that works offline. I directed an AI coding assistant, Claude Code, and set the rules. It is live at ApiCare, with the first farmers on it.</p><p><a href="https://farmledger-live-0pszpz.azurewebsites.net">Open FarmLedger</a> <small>It opens on a login.</small></p></div></article>
+    <article class="job"><h4>125+ people trained</h4><p>The Government of India (Department of Commerce &amp; Industries, Sikkim) selected ApiCare as a training partner in RAMP, a programme financed by the World Bank. Every review came back with zero findings.</p></article>
+    <article class="job"><h4>From paper to Zoho</h4><p>I moved ApiCare's sales, purchases and stock from Excel and paper into Zoho Inventory and Zoho Books. I trained the India team, and they run it today.</p></article>
+    <article class="job"><h4>Studying, in the meantime</h4><p>An Erasmus Mundus MBA in Impact Entrepreneurship: Zagreb, Vilnius, a summer traineeship in Poreč, and now Liège. I graduate in February 2027.</p></article>
+    <p class="end"><a href="mailto:hello@nikhilpradhan.in">hello@nikhilpradhan.in</a><a href="/cv.pdf">My CV (PDF)</a></p>
+  </section>
+</div></dialog>
+
+<dialog id="d-photographer" aria-labelledby="h-photographer"><div class="page">
+  <button type="button" class="shut" aria-label="Close and go back to the outfits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <p class="who">The photographer</p><h2 id="h-photographer">I take pictures, and I film</h2>
+  <p>These are mine, from trips. At the end there is some hotel work from Poreč. The films are cut short and have no sound.</p>
+  <nav aria-label="Places"><ul class="bags"><li><a href="#p-morocco" data-jump="morocco">Morocco</a></li><li><a href="#p-cairo" data-jump="cairo">Cairo</a></li><li><a href="#p-dahab" data-jump="dahab">Dahab</a></li><li><a href="#p-strasbourg" data-jump="strasbourg">Strasbourg</a></li><li><a href="#p-tallinn" data-jump="tallinn">Tallinn</a></li><li><a href="#p-porec" data-jump="porec"><span aria-hidden="true">Pore<i class="cz">c</i></span><span class="sr">Poreč</span></a></li></ul></nav>
+
+  <section class="place" id="p-morocco" data-scene="morocco" aria-labelledby="h-morocco"><h3 id="h-morocco" tabindex="-1">Morocco</h3>
+    <figure class="film" data-film="silent">
+      <div class="reel"><video controls muted loop playsinline preload="none" width="1280" height="720" data-poster="/figure/media/morocco.webp" aria-label="Morocco film: a tall minaret at dusk, an old earth-walled town, camel shadows on sand, and the dunes"><source src="/figure/media/morocco.mp4" type="video/mp4"></video></div>
+      <figcaption><b>A tower, a town made of earth, and the dunes</b>The shadows are camels.</figcaption>
+    </figure>
+    <div class="prints">
+      <figure class="w"><img src="/figure/assets/ph-car.webp" width="860" height="484" loading="lazy" alt="Black and white: an old estate car with a surfboard on the roof, parked under a cliff among hanging rugs"><figcaption>An old car with a surfboard</figcaption></figure>
+      <figure class="t"><img src="/figure/assets/ph-lanterns.webp" width="430" height="560" loading="lazy" alt="Woven lanterns glowing yellow in a dark shop"><figcaption>Lanterns in a dark shop</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="place" id="p-cairo" data-scene="cairo" aria-labelledby="h-cairo"><h3 id="h-cairo" tabindex="-1">Cairo</h3>
+    <figure class="film" data-film="silent">
+      <div class="reel"><video controls muted loop playsinline preload="none" width="1280" height="720" data-poster="/figure/media/cairo.webp" aria-label="Cairo film: a pyramid in the sand, a camel in profile, a lit lantern, and brass lamps hanging in a shop"><source src="/figure/media/cairo.mp4" type="video/mp4"></video></div>
+      <figcaption><b>A pyramid, a camel, and many lamps</b></figcaption>
+    </figure>
+  </section>
+
+  <section class="place" id="p-dahab" data-scene="dahab" aria-labelledby="h-dahab"><h3 id="h-dahab" tabindex="-1">Dahab</h3>
+    <figure class="film" data-film="silent">
+      <div class="reel"><video controls muted loop playsinline preload="none" width="1280" height="720" data-poster="/figure/media/dahab.webp" aria-label="Dahab film: straw parasols by the sea, a parked yellow van, a cat on a beach chair, and sunset behind the mountains"><source src="/figure/media/dahab.mp4" type="video/mp4"></video></div>
+      <figcaption><b>The sea, a yellow van and a cat</b>Then the sun went down.</figcaption>
+    </figure>
+  </section>
+
+  <section class="place" id="p-strasbourg" data-scene="strasbourg" aria-labelledby="h-strasbourg"><h3 id="h-strasbourg" tabindex="-1">Strasbourg and Colmar</h3>
+    <figure class="film" data-film="silent">
+      <div class="reel"><video controls muted loop playsinline preload="none" width="1280" height="720" data-poster="/figure/media/strasbourg-colmar.webp" aria-label="Strasbourg and Colmar film: timbered houses with red baubles, heart-shaped padlocks, a lit wooden windmill at night, and teddy bears on a window ledge"><source src="/figure/media/strasbourg-colmar.mp4" type="video/mp4"></video></div>
+      <figcaption><b>Christmas, in two towns</b>The bears are in Colmar.</figcaption>
+    </figure>
+  </section>
+
+  <section class="place" id="p-tallinn" data-scene="tallinn" aria-labelledby="h-tallinn"><h3 id="h-tallinn" tabindex="-1">Tallinn and the Baltic</h3>
+    <div class="prints">
+      <figure class="w"><img src="/figure/assets/ph-tallinn.webp" width="860" height="484" loading="lazy" alt="Red towers of Tallinn's old town through bare branches"><figcaption>Tallinn</figcaption></figure>
+      <figure><img src="/figure/assets/ph-sunset.webp" width="430" height="300" loading="lazy" alt="The sun going down behind an island on the Baltic"><figcaption>The Baltic</figcaption></figure>
+      <figure><img src="/figure/assets/ph-ferry.webp" width="430" height="300" loading="lazy" alt="The empty deck of a ferry at dusk"><figcaption>The Baltic</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="place" id="p-porec" data-scene="porec" aria-labelledby="h-porec"><h3 id="h-porec" tabindex="-1"><span aria-hidden="true">Pore<i class="cz">c</i></span><span class="sr">Poreč</span>, for a hotel</h3>
+    <p>Hotel Poreč was my summer traineeship. There I edited videos and made carousels about the cycling routes of Istria.</p>
+    <figure class="film" data-film="silent">
+      <div class="reel"><video controls muted loop playsinline preload="none" width="1280" height="720" data-poster="/figure/media/porec-old-town.webp" aria-label="Poreč from the air: red roofs of the old town with the sea on both sides"><source src="/figure/media/porec-old-town.mp4" type="video/mp4"></video></div>
+      <figcaption><b>The old town of <span aria-hidden="true">Pore<i class="cz">c</i></span><span class="sr">Poreč</span></b></figcaption>
+    </figure>
+    <div class="beside">
+    <figure class="film tall four" data-film="silent">
+      <div class="reel"><video controls muted loop playsinline preload="none" width="864" height="1080" data-poster="/figure/media/porec-hilltop.webp" aria-label="A hill town in Istria from the air: red roofs on a green hill"><source src="/figure/media/porec-hilltop.mp4" type="video/mp4"></video></div>
+      <figcaption><b>A hill town in Istria</b></figcaption>
+    </figure>
+      <div class="note"><h4>Looking for the Sikkim hotels?</h4><p>Those films are with the builder, next to the rest of that work.</p><p><button type="button" class="link" data-swap="builder" data-to="hotels">See the hotel films</button></p></div>
+    </div>
+  </section>
+  <p class="end"><a href="mailto:hello@nikhilpradhan.in">hello@nikhilpradhan.in</a></p>
+</div></dialog>
+
+<dialog id="d-cook" aria-labelledby="h-cook"><div class="page">
+  <button type="button" class="shut" aria-label="Close and go back to the outfits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <p class="who">The cook</p><h2 id="h-cook">I cook</h2>
+  <article class="job"><img src="/figure/assets/comb.webp" width="560" height="380" loading="lazy" alt="A bee on a frame of honeycomb"><h4>The honey, I can explain</h4><p>It comes from <a href="https://www.apicare.co.in">ApiCare</a>, the company I founded. We buy it from smallholder beekeepers and pay about three times the bulk rate.</p><p><button type="button" class="link" data-swap="builder">Ask the builder about it</button></p></article>
+  <p class="end"><a href="mailto:hello@nikhilpradhan.in">hello@nikhilpradhan.in</a></p>
+</div></dialog>
+
+<dialog id="d-analyst" aria-labelledby="h-analyst"><div class="page">
+  <button type="button" class="shut" aria-label="Close and go back to the outfits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <p class="who">The analyst</p><h2 id="h-analyst">Two things I looked at closely</h2>
+  <article class="job case"><h4><a href="/case-studies/air-connectivity-eastern-himalaya/">The Airport That Looks Close</a></h4>
+    <div class="km" role="img" aria-label="Lachung to its nearest airport: 74 km in a straight line, 428 km by road"><p><b>74 km</b><i class="a"></i><span>in a straight line</span></p><p><b>428 km</b><i class="b"></i><span>by road</span></p></div>
+    <p>Lachung to its nearest airport. The study covers 18 routes.</p></article>
+  <article class="job case"><h4><a href="/case-studies/building-apicare/">The Price of a Good Year</a></h4><img src="/figure/assets/terraces.webp" width="560" height="380" loading="lazy" alt="Green rice terraces with mountains behind"><p>The story of building ApiCare.</p></article>
+  <p class="end"><a href="mailto:hello@nikhilpradhan.in">hello@nikhilpradhan.in</a></p>
+</div></dialog>
+<script is:inline src="/figure/data/tex.js"></script>
+<script is:inline src="/figure/data/builder.js"></script>
+<script>
+	import '../figure/app.mjs';
+</script>
 	</body>
 </html>
-
-<style>
-	/* ===== HERO ===== */
-	.hero {
-		display: grid;
-		grid-template-columns: 1.15fr 0.85fr;
-		gap: clamp(32px, 5vw, 72px);
-		align-items: center;
-		padding-block: clamp(48px, 8vw, 104px) clamp(40px, 6vw, 72px);
-	}
-	.hero-copy {
-		display: flex;
-		flex-direction: column;
-		gap: 28px;
-	}
-	.hero-title {
-		font-size: clamp(48px, 7.2vw, 96px);
-	}
-	.hero-actions {
-		display: flex;
-		align-items: center;
-		gap: 24px;
-		flex-wrap: wrap;
-	}
-	.hero-media {
-		aspect-ratio: 4 / 5;
-		box-shadow: var(--shadow);
-	}
-	/* Portrait photo: keep the face in frame whatever the crop, and leave
-	   headroom above it so the top of the head is never clipped. */
-	.hero-media :global(img) {
-		object-position: 50% 18%;
-	}
-	.hero-card {
-		position: absolute;
-		left: 16px;
-		right: 16px;
-		bottom: 16px;
-		display: flex;
-		flex-direction: column;
-		gap: 2px;
-		padding: 16px 18px;
-		border-radius: var(--radius-md);
-		background: color-mix(in srgb, var(--bg-elev) 90%, transparent);
-		backdrop-filter: blur(10px);
-		-webkit-backdrop-filter: blur(10px);
-		font-size: 15px;
-		font-weight: 650;
-		letter-spacing: -0.01em;
-		color: var(--ink);
-	}
-	.hero-card-label {
-		font-size: 11px;
-		font-weight: 700;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
-		color: var(--accent);
-	}
-	.hero-card-sub {
-		font-size: 13px;
-		font-weight: 500;
-		color: var(--ink-soft);
-	}
-	.reveal:nth-child(2) {
-		animation-delay: 0.04s;
-	}
-	.reveal:nth-child(3) {
-		animation-delay: 0.08s;
-	}
-	.reveal:nth-child(4) {
-		animation-delay: 0.12s;
-	}
-
-	/* ===== STATS ===== */
-	.stats {
-		display: grid;
-		grid-template-columns: repeat(5, 1fr);
-		border-top: 1px solid var(--rule);
-		border-bottom: 1px solid var(--rule);
-	}
-	.stat {
-		display: flex;
-		flex-direction: column-reverse;
-		gap: 6px;
-		padding: 28px 20px 28px 0;
-	}
-	.stat + .stat {
-		padding-left: 20px;
-		border-left: 1px solid var(--rule);
-	}
-	.stat dd {
-		font-size: clamp(30px, 3.4vw, 44px);
-		font-weight: 760;
-		letter-spacing: -0.05em;
-		line-height: 1;
-	}
-	.stat dt {
-		font-size: 13px;
-		color: var(--ink-soft);
-		line-height: 1.35;
-	}
-
-	/* ===== VENTURES ===== */
-	.venture-grid {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: clamp(20px, 2.4vw, 28px);
-	}
-	.venture {
-		display: flex;
-		flex-direction: column;
-		gap: 20px;
-	}
-	.venture-media {
-		display: block;
-		aspect-ratio: 4 / 5;
-	}
-	.venture-media :global(img) {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		transition: transform 0.6s var(--ease);
-	}
-	.venture:hover .venture-media :global(img) {
-		transform: scale(1.03);
-	}
-	.venture-placeholder {
-		align-items: center;
-		justify-content: center;
-		text-align: center;
-		font-size: clamp(22px, 2.6vw, 32px);
-		line-height: 1.15;
-		color: var(--ink);
-	}
-	.venture-body {
-		display: flex;
-		flex-direction: column;
-		gap: 8px;
-		padding: 0 4px;
-	}
-	.venture-top {
-		display: flex;
-		justify-content: space-between;
-	}
-	.venture-tag {
-		font-size: 11px;
-		font-weight: 700;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-		color: var(--accent);
-	}
-	.venture-arrow {
-		display: inline-block;
-		font-size: 0.7em;
-		vertical-align: 0.15em;
-		transition: transform 0.2s var(--ease);
-	}
-	.venture:hover .venture-arrow {
-		transform: translate(3px, -2px);
-		color: var(--accent);
-	}
-	.venture-links {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 8px 18px;
-		margin-top: 10px;
-	}
-	.venture-links a {
-		display: inline-flex;
-		align-items: center;
-		gap: 6px;
-		font-size: 14px;
-		font-weight: 600;
-		border-bottom: 1px solid var(--accent-fill);
-	}
-	.venture-name {
-		font-size: clamp(26px, 2.4vw, 32px);
-		font-weight: 740;
-		letter-spacing: -0.045em;
-		line-height: 1.05;
-	}
-	.venture-desc {
-		color: var(--ink-soft);
-		font-size: 16px;
-		max-width: 520px;
-	}
-	.venture-stats {
-		list-style: none;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 6px;
-		margin-top: 6px;
-	}
-	.venture-stats li {
-		font-size: 12px;
-		font-weight: 550;
-		color: var(--ink-soft);
-		border: 1px solid var(--rule);
-		border-radius: 999px;
-		padding: 3px 10px;
-	}
-	/* ===== CASE STUDY PREVIEW ===== */
-	.case-preview {
-		padding-block: clamp(72px, 9vw, 112px);
-	}
-	.case-preview-head {
-		display: flex;
-		justify-content: space-between;
-		align-items: end;
-		gap: 40px;
-		padding-bottom: 40px;
-		border-bottom: 1px solid var(--rule);
-	}
-	.case-preview-head p {
-		margin-top: 12px;
-		max-width: 560px;
-		color: var(--ink-soft);
-	}
-	.case-preview-all {
-		flex: 0 0 auto;
-	}
-	.case-preview-card {
-		display: grid;
-		grid-template-columns: 64px minmax(0, 1fr);
-		gap: 24px;
-		padding: 48px 16px 12px;
-		margin: 0 -16px;
-		color: inherit;
-		text-decoration: none;
-	}
-	.case-preview-card:hover {
-		opacity: 1;
-	}
-	.case-preview-card:hover h3 {
-		color: var(--accent);
-	}
-	.case-preview-card:hover .case-preview-cta {
-		transform: translateX(4px);
-	}
-	.case-preview-number {
-		font-family: var(--font-mono), monospace;
-		font-size: 12px;
-		letter-spacing: 0.05em;
-		color: var(--accent);
-		padding-top: 7px;
-	}
-	.case-preview-main {
-		max-width: 920px;
-	}
-	.case-preview-meta {
-		font-family: var(--font-mono), monospace;
-		font-size: 11px;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-		color: var(--ink-faint);
-	}
-	.case-preview-card h3 {
-		font-family: var(--font-serif), Georgia, serif;
-		font-size: clamp(28px, 4vw, 44px);
-		line-height: 1.08;
-		letter-spacing: -0.04em;
-		margin: 12px 0 16px;
-		max-width: 850px;
-		transition: color 0.2s;
-	}
-	.case-preview-card p {
-		max-width: 680px;
-		font-size: 17px;
-		line-height: 1.55;
-		color: var(--ink-soft);
-	}
-	.case-preview-cta {
-		display: inline-block;
-		margin-top: 28px;
-		font-size: 14px;
-		font-weight: 650;
-		border-bottom: 1px solid var(--accent-fill);
-		transition: transform 0.2s var(--ease);
-	}
-
-	/* ===== BAND ===== */
-	.band {
-		background: var(--band-bg);
-		color: var(--band-ink);
-		padding-block: clamp(72px, 10vw, 128px);
-	}
-	.band-inner {
-		display: grid;
-		grid-template-columns: 1.2fr 1fr;
-		gap: 40px 72px;
-		align-items: end;
-	}
-	.band-title {
-		font-size: clamp(40px, 6vw, 80px);
-	}
-	.band-accent {
-		color: var(--accent-fill);
-	}
-	[data-theme='dark'] .band-accent {
-		color: #9a5f00;
-	}
-	.band-copy {
-		display: flex;
-		flex-direction: column;
-		gap: 16px;
-		font-size: 17px;
-		color: color-mix(in srgb, var(--band-ink) 72%, transparent);
-	}
-	.band-btn {
-		align-self: flex-start;
-		margin-top: 8px;
-		background: var(--band-ink);
-		color: var(--band-bg);
-		border-color: var(--band-ink);
-	}
-
-	/* ===== CTA ===== */
-	.cta-wrap {
-		padding-bottom: clamp(56px, 8vw, 96px);
-	}
-	.cta {
-		display: grid;
-		grid-template-columns: 1.2fr 1fr;
-		gap: 32px 56px;
-		align-items: end;
-		padding: clamp(32px, 5vw, 64px);
-		border-radius: var(--radius-lg);
-		background: var(--accent-fill);
-		color: var(--on-accent);
-	}
-	.cta-eyebrow {
-		color: var(--on-accent);
-	}
-	.cta-eyebrow::before {
-		background: var(--on-accent);
-	}
-	.cta-title {
-		font-size: clamp(48px, 7vw, 96px);
-		margin: 18px 0 20px;
-	}
-	.cta-text {
-		font-size: 17px;
-		max-width: 520px;
-		color: rgba(17, 17, 15, 0.78);
-	}
-	.cta-actions {
-		display: flex;
-		flex-direction: column;
-		gap: 20px;
-		align-items: flex-start;
-	}
-	.cta-btn {
-		background: #11110f;
-		color: #f5f5f3;
-		border-color: #11110f;
-		max-width: 100%;
-	}
-	.cta-btn:hover {
-		background: #fff;
-		color: #11110f;
-		border-color: #fff;
-	}
-	.cta-links {
-		display: flex;
-		gap: 20px;
-		flex-wrap: wrap;
-		font-size: 14px;
-		font-weight: 650;
-	}
-	.cta-links a {
-		border-bottom: 1px solid rgba(17, 17, 15, 0.4);
-	}
-
-	/* ===== RESPONSIVE ===== */
-	@media (max-width: 960px) {
-		.hero {
-			grid-template-columns: 1fr;
-		}
-		.hero-media {
-			/* A portrait photo in a landscape frame crops the head off — keep it
-			   upright on tablets and phones, just a little less tall. */
-			aspect-ratio: 4 / 5;
-			width: min(100%, 420px);
-			margin-inline: auto;
-		}
-		.stats {
-			grid-template-columns: repeat(3, 1fr);
-		}
-		.stat:nth-child(4) {
-			padding-left: 0;
-			border-left: none;
-		}
-		.stat:nth-child(n + 4) {
-			border-top: 1px solid var(--rule);
-		}
-		.band-inner,
-		.cta {
-			grid-template-columns: 1fr;
-		}
-		.case-preview-head {
-			align-items: flex-start;
-			flex-direction: column;
-		}
-		.venture-grid {
-			grid-template-columns: repeat(2, 1fr);
-		}
-		.venture-media {
-			aspect-ratio: 4 / 3;
-		}
-	}
-	@media (max-width: 720px) {
-		.venture-grid {
-			grid-template-columns: 1fr;
-		}
-		.stats {
-			grid-template-columns: repeat(2, 1fr);
-		}
-		.case-preview-card {
-			grid-template-columns: 1fr;
-			gap: 8px;
-			padding-top: 32px;
-		}
-		.stat,
-		.stat + .stat {
-			padding: 20px 12px 20px 0;
-			border-left: none;
-		}
-		.stat:nth-child(even) {
-			padding-left: 16px;
-			border-left: 1px solid var(--rule);
-		}
-		.stat:nth-child(n + 3) {
-			border-top: 1px solid var(--rule);
-		}
-	}
-</style>

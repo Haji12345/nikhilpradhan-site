@@ -1,0 +1,40 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`Page not found | ${SITE_TITLE}`} description="There is no page at this address." noindex />
+	</head>
+	<body>
+		<Header />
+		<main class="wrap">
+			<header class="page-head">
+				<p class="eyebrow">Page not found</p>
+				<h1 class="display page-title">This road doesn't go through.</h1>
+				<p class="lead">There is no page at this address. These roads are open:</p>
+				<p class="roads">
+					<a class="btn" href="/">Home</a>
+					<a class="btn btn-ghost" href="/case-studies/">Case studies</a>
+					<a class="btn btn-ghost" href="/cv.pdf">CV (PDF)</a>
+				</p>
+			</header>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.page-head {
+		min-height: 62svh;
+	}
+	.roads {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+</style>

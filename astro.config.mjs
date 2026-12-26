@@ -33,7 +33,8 @@ function rehypeTableScroll() {
 export default defineConfig({
 	markdown: { rehypePlugins: [rehypeTableScroll] },
 	site: 'https://nikhilpradhan.in',
-	integrations: [mdx(), sitemap()],
+	// /work/ and /blog/ only forward to /case-studies/, so they stay out of the sitemap.
+	integrations: [mdx(), sitemap({ filter: (page) => !/\/(work|blog)\//.test(page) })],
 	fonts: [
 		{
 			provider: fontProviders.google(),
@@ -42,6 +43,8 @@ export default defineConfig({
 			fallbacks: ['ui-sans-serif', 'system-ui', 'Segoe UI', 'sans-serif'],
 			weights: [400, 500, 600, 700, 800],
 			styles: ['normal'],
+			// latin-ext carries č (Poreč) and ₹.
+			subsets: ['latin', 'latin-ext'],
 		},
 	],
 });

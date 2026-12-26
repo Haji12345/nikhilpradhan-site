@@ -16,7 +16,7 @@ const { who, where } = Astro.props;
 
 <figure class="voice">
 	<blockquote><slot /></blockquote>
-	<figcaption>— {who}{where && <span>, {where}</span>}</figcaption>
+	<figcaption>{who}{where && <span>, {where}</span>}</figcaption>
 </figure>
 
 <style>
@@ -26,7 +26,6 @@ const { who, where } = Astro.props;
 		border-left: 2px solid var(--accent);
 	}
 	.voice blockquote {
-		font-family: var(--font-serif), Georgia, serif;
 		font-size: 24px;
 		line-height: 1.4;
 		color: var(--ink);
@@ -39,9 +38,7 @@ const { who, where } = Astro.props;
 	}
 	.voice figcaption {
 		margin-top: 12px;
-		font-family: var(--font-mono), monospace;
-		font-size: 12px;
-		letter-spacing: 0.03em;
+		font-size: 14px;
 		color: var(--ink-faint);
 		font-style: normal;
 	}

@@ -2,7 +2,7 @@
 import ThemeToggle from './ThemeToggle.astro';
 import { SITE_TITLE } from '../consts';
 const links = [
-	{ href: '/#work', label: 'Work' },
+	{ href: '/#d-builder', label: 'Work' },
 	{ href: '/case-studies', label: 'Case studies' },
 	{ href: '/about', label: 'About' },
 ];
@@ -10,7 +10,7 @@ const links = [
 
 <header class="site-header">
 	<div class="wrap nav">
-		<a href="/" class="brand" aria-label={`${SITE_TITLE} — home`}>
+		<a href="/" class="brand" aria-label={`${SITE_TITLE}, home`}>
 			<span class="brand-mark" aria-hidden="true">NP</span>
 			<span class="brand-name">{SITE_TITLE}</span>
 		</a>
@@ -34,6 +34,17 @@ const links = [
 			<a href="mailto:hello@nikhilpradhan.in" class="btn">Get in touch ↗</a>
 		</div>
 	</div>
+	<noscript>
+		<style is:inline>
+			.site-header .menu-btn { display: none !important; }
+			.site-header .mobile-menu[hidden] { display: block; }
+			@media (min-width: 901px) { .site-header .mobile-menu[hidden] { display: none; } }
+			@media (max-width: 900px) { .site-header { position: static !important; } }
+			/* These controls only work with a script. The carousel scrolls by hand instead. */
+			.theme-toggle, .mc-btn, .mc-count, .mc-dots { display: none !important; }
+			.mc-track { scrollbar-width: thin !important; }
+		</style>
+	</noscript>
 </header>
 
 <script>
@@ -48,6 +59,11 @@ const links = [
 		btn.addEventListener('click', () => set(menu.hidden));
 		menu.addEventListener('click', (e) => {
 			if ((e.target as HTMLElement).closest('a')) set(false);
+		});
+		document.addEventListener('keydown', (e) => {
+			if (e.key !== 'Escape' || menu.hidden) return;
+			set(false);
+			btn.focus();
 		});
 	}
 </script>

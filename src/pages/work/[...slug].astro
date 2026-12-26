@@ -1,25 +1,10 @@
 ---
-import { render } from 'astro:content';
-import CaseStudyLayout from '../../layouts/CaseStudy.astro';
-import { getCaseStudies, type CaseStudy } from '../../lib/work';
+// Case studies used to live under /work/. Old links forward to the one real page.
+import { getCaseStudies } from '../../lib/work';
 
 export async function getStaticPaths() {
-	const entries = await getCaseStudies();
-	return entries.map((entry, i) => ({
-		params: { slug: entry.id },
-		props: { entry, next: entries[i + 1] ?? null },
-	}));
+	return (await getCaseStudies()).map((entry) => ({ params: { slug: entry.id } }));
 }
 
-interface Props {
-	entry: CaseStudy;
-	next: CaseStudy | null;
-}
-
-const { entry, next } = Astro.props;
-const { Content } = await render(entry);
+return Astro.redirect(`/case-studies/${Astro.params.slug}/`, 301);
 ---
-
-<CaseStudyLayout entry={entry} next={next}>
-	<Content />
-</CaseStudyLayout>

@@ -9,12 +9,12 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { name, place, role, engagement, services, period, link, instagram, media, draft } = project.data;
+const { name, place, role, engagement, period, link, instagram, media, draft } = project.data;
 const igHandle = instagram ? '@' + instagram.replace(/\/+$/, '').split('/').pop() : null;
 ---
 
 <article class="t-card" id={project.id}>
-	<MediaCarousel items={media} label={name} placeholder={place.split(',')[0]} ratio="4 / 5" />
+	{media.length > 0 && <MediaCarousel items={media} label={name} ratio="4 / 5" />}
 	<div class="t-body">
 		<div class="t-top">
 			<div class="t-meta">
@@ -33,15 +33,6 @@ const igHandle = instagram ? '@' + instagram.replace(/\/+$/, '').split('/').pop(
 		<h3 class="t-name">{name}</h3>
 		<p class="t-role">{role}</p>
 		{Astro.slots.has('default') && <div class="t-desc"><slot /></div>}
-		{
-			services.length > 0 && (
-				<ul class="t-services">
-					{services.map((s) => (
-						<li>{s}</li>
-					))}
-				</ul>
-			)
-		}
 		{
 			(link || instagram) && (
 				<div class="t-links">
@@ -83,11 +74,9 @@ const igHandle = instagram ? '@' + instagram.replace(/\/+$/, '').split('/').pop(
 		display: flex;
 		flex-wrap: wrap;
 		gap: 4px 12px;
-		font-size: 11px;
-		font-weight: 700;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-		color: var(--ink-faint);
+		font-size: 14px;
+		font-weight: 600;
+		color: var(--ink-soft);
 	}
 	.t-meta span:first-child {
 		color: var(--accent);
@@ -124,21 +113,6 @@ const igHandle = instagram ? '@' + instagram.replace(/\/+$/, '').split('/').pop(
 	}
 	.t-desc :global(p) {
 		margin: 0 0 0.6em;
-	}
-	.t-services {
-		list-style: none;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 6px;
-		margin-top: 6px;
-	}
-	.t-services li {
-		font-size: 12px;
-		font-weight: 550;
-		color: var(--ink-soft);
-		border: 1px solid var(--rule);
-		border-radius: 999px;
-		padding: 3px 10px;
 	}
 	.t-links {
 		display: flex;

@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import type { CaseStudy } from '../../lib/work';
 
 interface Props {
@@ -13,7 +14,11 @@ const { entries } = Astro.props;
 		entries.map((entry, i) => (
 			<li>
 				<a href={`/case-studies/${entry.id}/`} class="cs-row">
-					<span class="cs-num">{String(i + 1).padStart(2, '0')}</span>
+					{entry.data.cover && (
+						<span class="cs-cover">
+							<Image src={entry.data.cover} alt="" widths={[400, 800]} sizes="(max-width: 760px) 100vw, 400px" loading={i === 0 ? 'eager' : 'lazy'} />
+						</span>
+					)}
 					<span class="cs-main">
 						<span class="cs-meta">
 							{entry.data.organisation} · {entry.data.period}
@@ -31,73 +36,69 @@ const { entries } = Astro.props;
 <style>
 	.cs-list {
 		list-style: none;
-		padding: 0;
-		margin: 0;
+		padding-bottom: clamp(56px, 8vw, 112px);
 	}
-	.cs-list li + li {
-		border-top: 1px solid var(--rule-soft);
+	.cs-list li {
+		border-top: 1px solid var(--rule);
 	}
 	.cs-row {
 		display: grid;
-		grid-template-columns: 48px 1fr;
-		gap: 16px;
-		align-items: baseline;
-		padding: 26px 16px;
-		margin: 0 -16px;
-		border-radius: 2px;
-		color: inherit;
-		transition: background 0.2s;
+		grid-template-columns: 400px minmax(0, 1fr);
+		gap: clamp(24px, 5vw, 72px);
+		align-items: center;
+		padding-block: clamp(28px, 4vw, 48px);
 	}
-	.cs-row:hover {
-		background: var(--bg-elev);
-		opacity: 1;
+	.cs-cover {
+		display: block;
+		aspect-ratio: 4 / 3;
+		overflow: hidden;
+		border-radius: var(--radius-md);
+		background: #fff;
 	}
-	.cs-row:hover .cs-title {
-		color: var(--accent);
+	.cs-cover :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
 	}
-	.cs-num {
-		font-family: var(--font-mono), monospace;
-		font-size: 12px;
-		color: var(--accent);
+	/* A chart is shown whole. */
+	.cs-cover :global(img[src*='chart']) {
+		object-fit: contain;
+		padding: 16px;
 	}
 	.cs-main {
 		display: flex;
 		flex-direction: column;
-		gap: 6px;
+		gap: 12px;
 	}
 	.cs-meta {
-		font-family: var(--font-mono), monospace;
-		font-size: 11px;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--ink-faint);
+		font-size: 15px;
+		font-weight: 600;
+		color: var(--accent);
 	}
 	.cs-draft {
 		margin-left: 8px;
 		padding: 1px 6px;
 		border: 1px dashed var(--accent);
-		border-radius: 2px;
-		color: var(--accent);
 	}
 	.cs-title {
-		font-family: var(--font-serif), Georgia, serif;
-		font-size: 23px;
-		line-height: 1.25;
-		font-weight: 720;
-		color: var(--ink);
-		transition: color 0.2s;
+		font-size: clamp(26px, 3.2vw, 42px);
+		font-weight: 740;
+		letter-spacing: -0.045em;
+		line-height: 1.05;
+	}
+	.cs-row:hover .cs-title {
+		text-decoration: underline;
+		text-decoration-color: var(--accent-fill);
+		text-decoration-thickness: 3px;
+		text-underline-offset: 5px;
 	}
 	.cs-summary {
-		font-family: var(--font-sans), sans-serif;
-		font-size: 15px;
-		line-height: 1.5;
+		max-width: 36em;
 		color: var(--ink-soft);
 	}
-	@media (max-width: 640px) {
+	@media (max-width: 760px) {
 		.cs-row {
 			grid-template-columns: 1fr;
-			gap: 6px;
-			padding: 20px 16px;
 		}
 	}
 </style>

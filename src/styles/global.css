@@ -10,10 +10,10 @@
 	--bg-deep: #ecebe6;
 	--ink: #11110f;
 	--ink-soft: #55554f;
-	--ink-faint: #8a8a83;
+	--ink-faint: #6a6a63;
 	--rule: #dcdcd4;
 	--rule-soft: #e7e7e0;
-	--accent: #b26b00; /* text-safe amber on light */
+	--accent: #955800; /* text-safe amber on light */
 	--accent-fill: #e8a317; /* honey amber for fills/dots */
 	--on-accent: #11110f;
 	--highlight: #ecebe6;
@@ -26,13 +26,6 @@
 	--ease: cubic-bezier(0.4, 0, 0.2, 1);
 	--max: 1200px;
 	--gutter: clamp(20px, 4vw, 40px);
-
-	/* Type — one family, many weights */
-	--font-display: var(--font-sans);
-	--font-label: var(--font-sans);
-	/* Legacy aliases so older components keep working */
-	--font-serif: var(--font-sans);
-	--font-mono: var(--font-sans);
 }
 
 [data-theme='dark'] {
@@ -42,7 +35,7 @@
 	--bg-deep: #0b0b0a;
 	--ink: #f2f1ea;
 	--ink-soft: #b3b2a9;
-	--ink-faint: #7d7c74;
+	--ink-faint: #98978d;
 	--rule: #2c2c27;
 	--rule-soft: #222220;
 	--accent: #f2b33d;
@@ -65,6 +58,8 @@
 
 html {
 	scroll-behavior: smooth;
+	/* Anchors stop below the sticky header. */
+	scroll-padding-top: 88px;
 	-webkit-text-size-adjust: 100%;
 }
 
@@ -77,7 +72,7 @@ body {
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 	min-height: 100vh;
-	overflow-x: hidden;
+	overflow-x: clip;
 }
 
 img,
@@ -117,14 +112,13 @@ a {
 
 /* ===== TYPE ===== */
 .display {
-	font-family: var(--font-display);
 	font-weight: 780;
 	letter-spacing: -0.055em;
 	line-height: 0.92;
+	text-wrap: balance;
 }
 
 .h2 {
-	font-family: var(--font-display);
 	font-weight: 740;
 	font-size: clamp(30px, 4vw, 48px);
 	letter-spacing: -0.045em;
@@ -143,25 +137,31 @@ a {
 	max-width: 560px;
 }
 
+/* One label style everywhere: dates, places and roles. */
+.years,
 .eyebrow {
-	display: inline-flex;
-	align-items: center;
-	gap: 10px;
-	font-family: var(--font-label);
-	font-size: 12px;
-	font-weight: 700;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
-	color: var(--ink-soft);
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--accent);
 }
 
-.eyebrow::before {
-	content: '';
-	width: 8px;
-	height: 8px;
-	border-radius: 50%;
-	background: var(--accent-fill);
-	flex: none;
+/* Inner pages open the same way as the homepage chapters. */
+.page-head {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	padding-block: clamp(48px, 8vw, 104px) clamp(40px, 6vw, 64px);
+}
+.page-title {
+	max-width: 960px;
+	margin-left: -0.04em;
+	font-size: clamp(44px, 7vw, 92px);
+}
+
+main figcaption {
+	margin-top: 10px;
+	font-size: 14px;
+	color: var(--ink-soft);
 }
 
 /* ===== BUTTONS ===== */
@@ -261,28 +261,6 @@ a {
 	.section-head .eyebrow {
 		padding-top: 0;
 	}
-}
-
-/* Legacy section label (used by a few inner pages) */
-.section-label {
-	font-family: var(--font-label);
-	font-size: 12px;
-	font-weight: 700;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
-	color: var(--ink-soft);
-	margin-bottom: 28px;
-	display: flex;
-	justify-content: space-between;
-	align-items: baseline;
-}
-
-.section-label a {
-	color: var(--ink);
-	text-transform: none;
-	letter-spacing: 0;
-	font-size: 14px;
-	font-weight: 600;
 }
 
 /* ===== PROSE (blog posts, case studies) ===== */
@@ -429,10 +407,31 @@ a {
 	font-weight: 650;
 	white-space: nowrap;
 }
-@media (max-width: 640px) {
+@media (max-width: 720px) {
+	/* A shadow on the right edge while there is more to scroll to; the cover moves with the table. */
+	.prose .table-scroll {
+		background:
+			linear-gradient(to left, var(--bg-elev) 40%, transparent) right / 48px 100% no-repeat local,
+			linear-gradient(to left, color-mix(in srgb, var(--ink) 28%, transparent), transparent) right / 18px 100% no-repeat scroll,
+			var(--bg-elev);
+	}
+	.prose thead th {
+		background: transparent;
+	}
 	.prose table {
 		font-size: 14px;
+		min-width: 0;
+	}
+	/* Four columns or more still scroll sideways; the first one leaves room for the next. */
+	.prose table:has(th:nth-child(4)) {
 		min-width: 460px;
+	}
+	.prose table:has(th:nth-child(6)) {
+		min-width: 860px;
+	}
+	.prose tbody td:first-child {
+		width: min(40vw, 150px);
+		white-space: normal;
 	}
 	.prose thead th,
 	.prose tbody td {
@@ -453,54 +452,6 @@ a {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-}
-
-.media-badge {
-	position: absolute;
-	top: 16px;
-	left: 16px;
-	z-index: 2;
-	padding: 5px 10px;
-	border-radius: 999px;
-	background: rgba(17, 17, 15, 0.72);
-	color: #fff;
-	font-size: 11px;
-	font-weight: 700;
-	letter-spacing: 0.06em;
-	backdrop-filter: blur(6px);
-}
-
-/* Placeholder surface for media that hasn't been added yet */
-.media-placeholder {
-	width: 100%;
-	height: 100%;
-	display: flex;
-	align-items: flex-end;
-	padding: 22px;
-	background:
-		radial-gradient(120% 90% at 85% 10%, rgba(232, 163, 23, 0.35), transparent 60%),
-		radial-gradient(90% 80% at 10% 100%, rgba(17, 17, 15, 0.08), transparent 60%),
-		var(--bg-deep);
-	color: var(--ink-soft);
-	font-size: 22px;
-	font-weight: 700;
-	letter-spacing: -0.03em;
-}
-
-/* ===== REVEAL (fast, transform/opacity only) ===== */
-.reveal {
-	animation: reveal 0.5s var(--ease) both;
-}
-
-@keyframes reveal {
-	from {
-		opacity: 0;
-		transform: translateY(10px);
-	}
-	to {
-		opacity: 1;
-		transform: none;
-	}
 }
 
 @media (prefers-reduced-motion: reduce) {

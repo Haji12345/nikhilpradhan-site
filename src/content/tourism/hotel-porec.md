@@ -3,7 +3,6 @@ name: 'Hotel Poreč'
 place: 'Poreč, Istria, Croatia'
 engagement: 'Erasmus+ traineeship'
 role: 'Social media content creation'
-services: ['Social media strategy', 'Instagram carousels', 'Copywriting', 'Video editing']
 period: 'Jun – Jul 2026'
 instagram: 'https://www.instagram.com/hotelporec/'
 order: 1
